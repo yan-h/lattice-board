@@ -51,12 +51,12 @@ cargo run --release --no-default-features --features layout-5x25
 The runner script:
 
 1. Sets the board's CDC serial port (`/dev/tty.usbmodem*`) to 1200 baud. The firmware treats a 1200-baud line coding as a "reboot into the UF2 bootloader" signal (`check_for_reset` in `controller/src/usb.rs`).
-2. Waits 3 seconds for the `RPI-RP2` mass-storage bootloader to mount.
+2. Waits up to 15 seconds for the `RPI-RP2` mass-storage bootloader to mount.
 3. Runs `elf2uf2-rs -d`, which converts the ELF to UF2 and copies it to the board.
 
 **Recovery / first flash:** if the board isn't running this firmware (so the 1200-baud trick doesn't work), hold the RP2040's BOOTSEL button while plugging in USB, then run the same `cargo run` command — the `stty` step fails harmlessly and `elf2uf2-rs` deploys as usual.
 
-The runner script is macOS-specific (`stty -f /dev/tty.usbmodem*`); on Linux adjust to `stty -F /dev/ttyACM*`.
+The runner script is macOS-specific (`stty -f /dev/tty.usbmodem*`); on Linux adjust to `stty -F /dev/ttyACM*` and change the `/Volumes/RPI-RP2` mount path.
 
 ## Serial dashboard
 

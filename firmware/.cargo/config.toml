@@ -1,9 +1,9 @@
 [target.'cfg(all(target_arch = "arm", target_os = "none"))']
-# Set line coding to 2 Stop Bits to signal a reset, wait, then flash
+# Set 1200 baud to signal a reset, wait up to 15 s for the bootloader drive, then flash
 runner = [
     "sh",
     "-c",
-    "stty -f /dev/tty.usbmodem* speed 1200; sleep 3; elf2uf2-rs -d $0",
+    "stty -f /dev/tty.usbmodem* speed 1200; for _ in $(seq 60); do [ -e /Volumes/RPI-RP2/INFO_UF2.TXT ] && break; sleep 0.25; done; elf2uf2-rs -d $0",
 ]
 
 [build]
